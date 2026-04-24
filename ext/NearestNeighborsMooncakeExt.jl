@@ -100,13 +100,13 @@ function Mooncake.rrule!!(
 
             for l in 1:k
                 ddist = dists_fdata[i][l]
-                ddist == 0 && continue
+                iszero(ddist) && continue
 
                 j = idxs[i][l]
                 d = dists[i][l]
-                d == 0 && continue
+                iszero(d) && continue
 
-                pos_j = inv_perm === nothing ? j : inv_perm[j]
+                pos_j = isnothing(inv_perm) ? j : inv_perm[j]
 
                 pt_i = tree.data[pos_i]
                 pt_j = tree.data[pos_j]
